@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DocIntel</title>
+<link rel="stylesheet" href="/static/app.css">
+</head>
+<body>
+
+<section id="signin" class="signin" hidden>
+  <form id="signin-form">
+    <h1><span class="brand">DocIntel</span></h1>
+    <p class="lede">Read messy documents into structured JSON, with every value tied to the page and line it came from.</p>
+    <label>Organisation
+      <select name="tenant"><option value="acme">Acme Health</option><option value="beta">Beta Mutual Insurance</option></select>
+    </label>
+    <label>Role
+      <select name="role">
+        <option value="reviewer">Reviewer (can resolve review items)</option>
+        <option value="admin">Admin (can also delete and reprocess)</option>
+        <option value="member">Member (read and upload)</option>
+      </select>
+    </label>
+    <label>Your name <input name="user" value="demo.reviewer" maxlength="60" required></label>
+    <button class="primary" type="submit">Sign in with a demo token</button>
+    <p class="fine">Demo tokens are minted locally when APP_ENV=dev. In production, send your Supabase Auth JWT instead.</p>
+  </form>
+</section>
+
+<div id="app" hidden>
+  <header class="bar">
+    <span class="brand">DocIntel</span>
+    <nav id="tabs" aria-label="Sections">
+      <button data-tab="documents" aria-current="page">Documents</button>
+      <button data-tab="review">Review queue <b id="review-count" hidden></b></button>
+      <button data-tab="ask">Ask</button>
+      <button data-tab="audit">Audit trail</button>
+    </nav>
+    <span id="who" class="who"></span>
+    <button id="signout" class="link">Sign out</button>
+  </header>
+
+  <main>
+    <section id="tab-documents" class="tab workbench">
+      <aside class="rail">
+        <form id="upload-form" class="upload">
+          <label>Document type <select name="doc_type" id="doc-type"></select></label>
+          <label>File <input type="file" name="file" accept=".pdf,.png,.jpg,.jpeg,.tif,.tiff,.webp" required></label>
+          <button class="primary" type="submit">Upload and extract</button>
+        </form>
+        <ul id="doc-list" class="doclist"></ul>
+      </aside>
+      <div class="desk">
+        <div class="deskbar"><button id="prev" class="ghost" aria-label="Previous page">Previous</button><span id="pageinfo">No document open</span><button id="next" class="ghost" aria-label="Next page">Next</button></div>
+        <div class="scroll"><div id="sheet" class="sheet"><p class="empty">Open a document to see its pages here. Evidence for each extracted value is highlighted like marker on paper.</p></div></div>
+      </div>
+      <aside class="ledger" id="ledger"><p class="empty">Extracted fields appear here with their confidence and the source line they came from.</p></aside>
+    </section>
+
+    <section id="tab-review" class="tab flow" hidden>
+      <h2>Review queue</h2>
+      <p class="sub">Items the system could not verify with enough confidence. Check the highlighted source, then approve, correct or reject.</p>
+      <ul id="review-list" class="rlist"></ul>
+    </section>
+
+    <section id="tab-ask" class="tab flow" hidden>
+      <h2>Ask your documents</h2>
+      <p class="sub">Every sentence in an answer is backed by a quote that was found again in the source. Unverifiable statements are removed.</p>
+      <form id="ask-form" class="ask">
+        <textarea name="question" rows="2" placeholder="e.g. What is the general aggregate limit on the certificate?" required minlength="3"></textarea>
+        <label>Limit to documents <select name="docs" id="ask-docs" multiple size="4"></select></label>
+        <button class="primary" type="submit">Ask</button>
+      </form>
+      <div id="answer"></div>
+    </section>
+
+    <section id="tab-audit" class="tab flow" hidden>
+      <h2>Audit trail</h2>
+      <p class="sub">Append-only and hash-chained per organisation. Entries hold ids and counts, never document contents.</p>
+      <p><button id="verify-chain" class="ghost">Verify chain</button> <span id="chain-result"></span></p>
+      <div class="tablewrap"><table id="audit-table"><thead><tr><th>When</th><th>Who</th><th>Action</th><th>Item</th><th>Detail</th><th>Hash</th></tr></thead><tbody></tbody></table></div>
+    </section>
+  </main>
+  <div id="toast" role="status" aria-live="polite"></div>
+</div>
+
+<script src="/static/app.js"></script>
+</body>
+</html>

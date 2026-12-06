@@ -1,0 +1,15 @@
+# Every dependency is open source with a permissive licence (MIT / BSD / Apache-2.0 / MPL).
+fastapi>=0.110,<1
+uvicorn[standard]>=0.29
+python-multipart>=0.0.9
+pydantic>=2.6,<3
+asyncpg>=0.29
+PyJWT>=2.8
+httpx>=0.27
+pdfplumber>=0.11          # text layer + line boxes (MIT)
+pypdfium2>=4.30           # page rendering (Apache-2.0/BSD)
+pytesseract>=0.3.10       # OCR wrapper (needs the tesseract binary, Apache-2.0)
+Pillow>=10
+fastembed>=0.3            # local ONNX embeddings (Apache-2.0)
+rapidfuzz>=3.6            # fuzzy quote matching (MIT)
+python-dateutil>=2.9
