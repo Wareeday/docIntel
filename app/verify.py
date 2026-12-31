@@ -117,7 +117,7 @@ def dates_in(text: str) -> set[date]:
 
 
 def numbers_in(text: str) -> list[float]:
-    return [float(x.replace(",", "")) for x in re.findall(r"\d[\d,]*(?:\.\d+)?", text) if x.replace(",", "")]
+    return [float(x.replace(",", "")) for x in re.findall(r"(?<!\w)[+-]?\d[\d,]*(?:\.\d+)?|\d[\d,]*(?:\.\d+)?", text) if x.replace(",", "")]
 
 
 def numbers_supported(statement: str, evidence: str) -> bool:
